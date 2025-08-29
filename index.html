@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAL</title>
+</head>
+<body>
+
+    <audio controls>
+
+        <source src="1.mp3" type="audio/mpeg"  >
+
+        
+    </audio>
+    
+</body>
+<style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #111;
+      color: white;
+      text-align: center;
+    }
+
+    .container {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    img {
+      width: 100%;
+      height: 97%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    img.active {
+      opacity: 1;
+    }
+
+    .frase {
+      position: absolute;
+      bottom: 50px;
+      width: 100%;
+      font-size: 28px;
+      font-weight: bold;
+      text-shadow: 2px 2px 8px black;
+      animation: fadeIn 2s;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    .final {
+      font-size: 36px;
+      color: #ff4e91;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="1.jpg" class="active">
+    <img src="2.jpg">
+    <img src="3.jpg">
+    <img src="4.jpg">
+    <img src="5.jpg">
+    <img src="6.jpg">
+    <img src="7.jpg">
+    <img src="8.jpg">
+    <img src="9.jpg">
+    <img src="10.jpg">
+    <img src="11.jpg">
+    <img src="12.jpg">
+    <img src="13.jpg">
+    <img src="14.jpg">
+
+    <div class="frase" id="frase">💖</div>
+  </div>
+
+  <script>
+    const frases = [
+      "Esta foto me recuerda lo hermosa que eres✨",
+      "Cómo explico lo bella que te ves, a través de mis ojos🌸",
+      "Recuerdo que hay tenías el periodo🤣",
+      "Y acá también, pero siempre me mandas fotos🥹",
+      "Está foto me gusta muchisimo💕",
+      "Amo como te queda de bien todo😍",
+      "Simplemente todo lo que me gusta de ti, está en esta foto💖",
+      "Amo cuando me mandas esas fotos🥰",
+      "El resultado de aquel dulce de leche🤦🏻‍♂",
+      "Cuando te desmayaste y me mandaste la foto tirada en el piso, ame🥹",
+      "Tu carita me vuelve loco🙈",
+      "Ese vestido hizo que me quisiera casar con vos🙃",
+      "Hasta estresada me encantas cariño✨",
+      "Y con todo eso, aquí aprovecho para preguntarle si usted Valeria...¿Quieres ser mi novia?💍",
+    ];
+
+    const images = document.querySelectorAll("img");
+    const fraseElement = document.getElementById("frase");
+    let index = 0;
+
+    function showSlide(i) {
+      images.forEach((img, idx) => {
+        img.classList.remove("active");
+        if (idx === i) img.classList.add("active");
+      });
+
+      fraseElement.textContent = frases[i];
+      if (i === frases.length - 1) {
+        fraseElement.classList.add("final");
+      }
+    }
+
+    function nextSlide() {
+      index++;
+      if (index >= images.length) index = images.length - 1;
+      showSlide(index);
+    }
+
+    showSlide(0);
+    setInterval(() => {
+      if (index < images.length - 1) {
+        nextSlide();
+      }
+    }, 6000); // cambia cada 4 segundos
+  </script>
+
+</html>
